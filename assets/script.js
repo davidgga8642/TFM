@@ -1,0 +1,8 @@
+function logout(){alert('Cierre de sesión simulado');window.location.href='index.html';}
+document.addEventListener('DOMContentLoaded',()=>{const path=window.location.pathname;if(path.endsWith('ceo_dashboard.html'))loadDashboard();if(path.endsWith('employee_portal.html'))loadEmployee();});
+function loadDashboard(){fetch('data/mock_data.json').then(r=>r.json()).then(d=>{document.getElementById('ingresos').innerText='€ '+d.ceo.ingresos;document.getElementById('gastos').innerText='€ '+d.ceo.gastos;document.getElementById('impuestos').innerText='€ '+d.ceo.impuestos;document.getElementById('beneficios').innerText='€ '+d.ceo.beneficios;const list=document.getElementById('employeeList');d.empleados.forEach(e=>{const div=document.createElement('div');div.className='panel';div.innerHTML=`<strong>${e.nombre}</strong> - Gastos: €${e.gastos}`;list.appendChild(div);});});}
+function loadEmployee(){fetch('data/mock_data.json').then(r=>r.json()).then(d=>{const e=d.empleados[0];document.getElementById('extras').innerText=e.horasExtra;document.getElementById('pending').innerText='€'+e.gastos;document.getElementById('vacaciones').innerText=e.vacaciones;});}
+function startWorkday(){alert('Inicio de jornada registrado (simulado)');}
+function endWorkday(){alert('Fin de jornada registrado (simulado)');}
+function uploadTicket(e){const f=e.target.files[0];if(f){alert('Ticket subido (simulado): '+f.name);}}
+document.addEventListener('submit',e=>{if(e.target.id==='loginForm'){e.preventDefault();alert('Inicio de sesión simulado');window.location.href='ceo_dashboard.html';}if(e.target.id==='registerForm'){e.preventDefault();alert('Registro simulado');window.location.href='index.html';}});

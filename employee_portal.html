@@ -1,58 +1,35 @@
-
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <title>Portal Empleado - PIE</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <style>
-    body{font-family: Arial,Helvetica,sans-serif; background:#f8fafc; margin:0; padding:20px;}
-    .wrap{max-width:900px; margin:20px auto;}
-    header{display:flex; justify-content:space-between; align-items:center;}
-    .panel{background:#fff; padding:18px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.04); margin-top:16px;}
-    .controls{display:flex; gap:12px; margin-top:12px;}
-    button{padding:10px 14px; border-radius:8px; border:0; cursor:pointer;}
-    .start{background:#0b5cff; color:#fff;}
-    .stop{background:#e6553c; color:#fff;}
-    .list{margin-top:14px;}
-    .ticket{padding:10px; border-radius:6px; background:#f5f7fa; margin-bottom:8px; display:flex; justify-content:space-between;}
-  </style>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Hola, Antonio</h1>
-      <div>Empleado | <button onclick="alert('Cerrar sesión')">Salir</button></div>
-    </header>
-
+  <header>
+    <h1>Portal del Empleado</h1>
+    <button class="logout" onclick="logout()">Salir</button>
+  </header>
+  <main>
     <section class="panel">
       <h2>Control de jornada</h2>
-      <p>Hoy: <strong>0h 00m</strong></p>
-      <div class="controls">
-        <button class="start" onclick="alert('Inicio de jornada registrado (simulado)')">Iniciar jornada</button>
-        <button class="stop" onclick="alert('Fin de jornada registrado (simulado)')">Finalizar jornada</button>
-      </div>
+      <p>Hoy: <strong id="horas">0h 00m</strong></p>
+      <button class="start" onclick="startWorkday()">Iniciar jornada</button>
+      <button class="stop" onclick="endWorkday()">Finalizar jornada</button>
     </section>
-
     <section class="panel">
       <h2>Gastos y dietas</h2>
-      <p>Sube PDFs de tus tickets (solo PDF). Después el sistema extraerá los datos y te permitirá editarlos antes de enviar:</p>
-      <div style="margin-top:10px;">
-        <input type="file" accept="application/pdf" onchange="alert('PDF subido (simulado). Se iniciará OCR.')">
-        <button style="margin-left:8px;" onclick="alert('Enviar ticket para revisión')">Enviar</button>
-      </div>
-      <div class="list">
-        <div class="ticket"><div>Gasolina - 16/09/2025 - €45,50</div><div><button onclick="alert('Ver PDF')">Ver</button></div></div>
-        <div class="ticket"><div>Comida - 16/09/2025 - €25,00</div><div><button onclick="alert('Ver PDF')">Ver</button></div></div>
-      </div>
+      <input type="file" accept="application/pdf" onchange="uploadTicket(event)">
+      <div id="ticketList"></div>
     </section>
-
     <section class="panel">
       <h2>Resumen</h2>
-      <p>Horas extra acumuladas: <strong>3.5h</strong></p>
-      <p>Gastos pendientes: <strong>€75.50</strong></p>
-      <p>Días de vacaciones restantes: <strong>18</strong></p>
+      <p>Horas extra acumuladas: <strong id="extras">0</strong></p>
+      <p>Gastos pendientes: <strong id="pending">�0</strong></p>
+      <p>D�as de vacaciones restantes: <strong id="vacaciones">0</strong></p>
     </section>
-  </div>
+  </main>
+  <script src="assets/script.js"></script>
 </body>
 </html>

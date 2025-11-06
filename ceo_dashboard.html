@@ -1,66 +1,29 @@
-
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <title>CEO Dashboard - PIE</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <style>
-    body{font-family: Arial,Helvetica,sans-serif; background:#eef2f6; margin:0; padding:20px;}
-    .wrap{max-width:1100px; margin:20px auto;}
-    header{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
-    .cards{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
-    .card{background:#fff; padding:18px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.06);}
-    .card h2{margin:0 0 12px 0; color:#333;}
-    .employees{margin-top:20px;}
-    .emp-card{background:#fff; padding:12px; border-radius:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;}
-    .bar{height:12px; width:240px; background:linear-gradient(90deg,#2b9cff 40%, #7ed957 30%, #f5a623 30%); border-radius:6px;}
-    .actions button{margin-left:8px; padding:8px 12px; border-radius:6px; border:0; cursor:pointer;}
-  </style>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>House & Town - Dashboard</h1>
-      <div>CEO | <button onclick="alert('Cerrar sesión')">Salir</button></div>
-    </header>
-
-    <section class="cards" aria-label="Indicadores principales">
-      <div class="card"><h2>Ingresos</h2><p style="font-size:20px; color:#0b5cff;">€ 12,450</p></div>
-      <div class="card"><h2>Gastos</h2><p style="font-size:20px; color:#e6553c;">€ 6,320</p></div>
-      <div class="card"><h2>Impuestos</h2><p style="font-size:20px; color:#f5a623;">€ 1,200</p></div>
-      <div class="card"><h2>Beneficios</h2><p style="font-size:20px; color:#28a745;">€ 4,930</p></div>
+  <header>
+    <h1>House & Town - Dashboard</h1>
+    <button class="logout" onclick="logout()">Salir</button>
+  </header>
+  <main>
+    <section class="cards">
+      <div class="card"><h2>Ingresos</h2><p id="ingresos">� 0</p></div>
+      <div class="card"><h2>Gastos</h2><p id="gastos">� 0</p></div>
+      <div class="card"><h2>Impuestos</h2><p id="impuestos">� 0</p></div>
+      <div class="card"><h2>Beneficios</h2><p id="beneficios">� 0</p></div>
     </section>
-
     <section class="employees">
       <h2>Empleados</h2>
-      <div class="emp-card">
-        <div>
-          <strong>Antonio Giménez</strong><br><small>Gastos totales: €450</small>
-        </div>
-        <div class="bar" role="img" aria-label="barra de gastos"></div>
-        <div class="actions">
-          <button onclick="alert('Ver detalles')">Ver</button>
-          <button onclick="alert('Aprobar gasto')">Aprobar</button>
-        </div>
-      </div>
-
-      <div class="emp-card">
-        <div>
-          <strong>María López</strong><br><small>Gastos totales: €320</small>
-        </div>
-        <div class="bar" role="img" aria-label="barra de gastos"></div>
-        <div class="actions">
-          <button onclick="alert('Ver detalles')">Ver</button>
-          <button onclick="alert('Aprobar gasto')">Aprobar</button>
-        </div>
-      </div>
-
-      <div style="margin-top:12px;">
-        <button onclick="alert('Crear empleado')">Crear empleado</button>
-      </div>
+      <div id="employeeList"></div>
+      <button onclick="alert('Funcionalidad crear empleado pr�ximamente')">Crear empleado</button>
     </section>
-
-  </div>
+  </main>
+  <script src="assets/script.js"></script>
 </body>
 </html>

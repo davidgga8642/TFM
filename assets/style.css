@@ -1,0 +1,13 @@
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;margin:0;padding:0;color:#333;}
+.center{max-width:900px;margin:60px auto;background:#fff;padding:30px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.08);}
+h1{text-align:center;color:#0b5cff;}
+.form{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:20px auto;}
+input{padding:10px;font-size:16px;border:1px solid #ddd;border-radius:6px;}
+button{padding:12px;background:#0b5cff;color:#fff;border:0;border-radius:6px;cursor:pointer;font-weight:600;}
+button.secondary{background:#f0f0f0;color:#333;border:1px solid #ddd;}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px;background:#0b5cff;color:#fff;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding:20px;}
+.card{background:#fff;padding:18px;border-radius:8px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.06);}
+.panel{background:#fff;padding:18px;margin:16px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.04);}
+.logout{background:#e6553c;color:#fff;border:none;padding:10px 14px;border-radius:6px;cursor:pointer;}
+.footer{text-align:center;color:#666;margin-top:18px;}

@@ -1,32 +1,22 @@
-
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <title>PIE - Plataforma Integral para Empresas</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <style>
-    body{font-family: Arial,Helvetica,sans-serif; background:#f4f6f8; margin:0; padding:0;}
-    .center{max-width:900px; margin:60px auto; background:#fff; padding:30px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08);}
-    h1{text-align:center; color:#0b5cff;}
-    .form{display:flex; flex-direction:column; gap:12px; max-width:420px; margin:20px auto;}
-    input{padding:10px; font-size:16px; border:1px solid #ddd; border-radius:6px;}
-    button{padding:12px; background:#0b5cff; color:#fff; border:0; border-radius:6px; cursor:pointer; font-weight:600;}
-    .secondary{background:#f0f0f0; color:#333; border:1px solid #ddd;}
-    .links{text-align:center; margin-top:12px;}
-  </style>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <div class="center">
-    <h1>Inicia sesión</h1>
-    <div class="form" role="form" aria-labelledby="login">
-      <input type="email" placeholder="Usuario (email)" id="email">
-      <input type="password" placeholder="Contraseña" id="pwd">
-      <button onclick="alert('Iniciar sesión - funcionalidad de ejemplo')">Iniciar sesión</button>
-      <button class="secondary" onclick="location.href='register.html'">Regístrate</button>
-      <div class="links"><small>¿Olvidaste la contraseña? <a href='#'>Recuperar</a></small></div>
-    </div>
-    <p style="text-align:center; color:#666; margin-top:18px;">Proyecto TFM - Plataforma Integral para Empresas</p>
+    <h1>Inicia sesi�n</h1>
+    <form id="loginForm" class="form">
+      <input type="email" id="email" placeholder="Usuario (email)" required>
+      <input type="password" id="password" placeholder="Contrase�a" required>
+      <button type="submit">Iniciar sesi�n</button>
+      <button type="button" class="secondary" onclick="location.href='register.html'">Reg�strate</button>
+    </form>
+    <p class="footer">Proyecto TFM - Plataforma Integral para Empresas</p>
   </div>
+  <script src="assets/script.js"></script>
 </body>
 </html>

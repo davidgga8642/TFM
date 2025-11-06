@@ -1,0 +1,22 @@
+{
+  "ceo": {
+    "ingresos": 12450,
+    "gastos": 6320,
+    "impuestos": 1200,
+    "beneficios": 4930
+  },
+  "empleados": [
+    {
+      "nombre": "Antonio Gim\u00e9nez",
+      "gastos": 450,
+      "horasExtra": 3.5,
+      "vacaciones": 18
+    },
+    {
+      "nombre": "Mar\u00eda L\u00f3pez",
+      "gastos": 320,
+      "horasExtra": 1.0,
+      "vacaciones": 20
+    }
+  ]
+}
